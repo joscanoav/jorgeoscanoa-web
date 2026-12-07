@@ -5,16 +5,116 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="page-intro">
     <p class="eyebrow">Trabajo</p>
     <h1>Proyectos</h1>
-    <p class="lead">Líneas de trabajo que conectan investigación, desarrollo tecnológico y formación docente.</p>
+    <p class="lead">Proyectos que conectan investigación, desarrollo tecnológico y formación docente.</p>
   </section>
-  <div class="prose">
-    <h2>AI &amp; Education Lab</h2>
-    <p>Publicación y laboratorio personal sobre inteligencia artificial aplicada a la educación. Incluye análisis, investigación y criterios de uso educativo de la IA.</p>
 
-    <h2>Plataforma de preparación docente (Perú)</h2>
-    <p>Plataforma web orientada a la preparación del Concurso de Ascenso Docente de Inglés. <span class="pending">[PENDIENTE: confirmar estado público, alcance y enlace oficial.]</span></p>
+  <div class="projects">
+    <article class="project-card">
+      <p class="project-type">Plataforma</p>
+      <h2>Plataforma de preparación para el Ascenso Docente (Perú)</h2>
+      <p class="project-desc">Plataforma para preparar el concurso con práctica, simulacros e historial de resultados, con asistente de IA para acompañar el estudio.</p>
+      <dl class="project-meta">
+        <div><dt>Tecnologías</dt><dd>React, Vite, Node.js, Express, MongoDB Atlas.</dd></div>
+        <div><dt>Estado</dt><dd>En uso con unos 50 profesores matriculados.</dd></div>
+        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+      </dl>
+    </article>
 
-    <h2>Oposiciones docentes (España)</h2>
-    <p>Línea futura en fase de evaluación, orientada inicialmente a oposiciones docentes de Informática y Tecnología. <span class="pending">[PENDIENTE: validar oportunidad y condiciones antes de lanzar.]</span></p>
+    <article class="project-card">
+      <p class="project-type">Prototipo experimental</p>
+      <h2>Jorge Twin</h2>
+      <p class="project-desc">Clon digital conversacional por voz, en español, inglés y francés, que siempre se identifica como IA.</p>
+      <dl class="project-meta">
+        <div><dt>Tecnologías</dt><dd>React, Vite, Node.js, Express, Groq, Web Speech API.</dd></div>
+        <div><dt>Estado</dt><dd>Prototipo experimental.</dd></div>
+        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+      </dl>
+    </article>
+
+    <article class="project-card">
+      <p class="project-type">Prototipo probado en aula</p>
+      <h2>VegAI</h2>
+      <p class="project-desc">Tutor con IA de método socrático que regula el nivel de ayuda en lugar de dar la respuesta directa.</p>
+      <dl class="project-meta">
+        <div><dt>Tecnologías</dt><dd>Angular y Gemini.</dd></div>
+        <div><dt>Estado</dt><dd>Prototipo probado en aula.</dd></div>
+        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+      </dl>
+    </article>
+
+    <article class="project-card">
+      <p class="project-type">Workflow automatizado</p>
+      <h2>agente-ia-edu</h2>
+      <p class="project-desc">Automatiza la recopilación, el filtrado y el análisis de información sobre IA y educación y genera informes semanales.</p>
+      <dl class="project-meta">
+        <div><dt>Tecnologías</dt><dd>Python, Groq, GitHub Actions.</dd></div>
+        <div><dt>Estado</dt><dd>Workflow automatizado, todavía sin autonomía de agente.</dd></div>
+        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+      </dl>
+    </article>
   </div>
+
+  <section class="prose projects-note">
+    <h2>Oposiciones docentes (España)</h2>
+    <p>Línea futura en fase de evaluación, orientada inicialmente a oposiciones docentes de Informática y Tecnología. Se desarrollará cuando se valide la oportunidad y las condiciones aplicables.</p>
+  </section>
+
+  <style>
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+    .project-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 2px rgba(20, 27, 46, 0.03);
+    }
+    .project-type {
+      margin: 0 0 0.9rem;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dk);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .project-type::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .project-card h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+    .project-desc { margin: 0 0 1.1rem; color: #4f596d; line-height: 1.75; }
+    .project-meta { margin: 0; display: grid; gap: 0.6rem; }
+    .project-meta div { display: grid; grid-template-columns: 96px 1fr; gap: 0.75rem; align-items: baseline; }
+    .project-meta dt {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .project-meta dd { margin: 0; color: #566276; font-size: 0.94rem; line-height: 1.7; }
+    .projects-note { margin-top: 2.5rem; padding-top: 0; }
+    @media (max-width: 900px) {
+      .projects { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .project-meta div { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+  </style>
 </BaseLayout>

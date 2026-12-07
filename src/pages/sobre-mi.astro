@@ -1,15 +1,91 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../consts';
 ---
-<BaseLayout title="Sobre mí" description="Perfil profesional de Jorge Oscanoa.">
+<BaseLayout title="Sobre mí" description="Perfil profesional de Jorge Oscanoa, ingeniero de software y docente de Formación Profesional.">
   <section class="page-intro">
     <p class="eyebrow">Perfil</p>
     <h1>Sobre mí</h1>
-    <p class="lead">[PENDIENTE: biografía profesional breve y verificada de Jorge Oscanoa.]</p>
+    <p class="lead">Ingeniero de software y docente de Formación Profesional, con foco en inteligencia artificial educativa e innovación.</p>
   </section>
-  <div class="prose">
-    <p>Soy Jorge Oscanoa, ingeniero de software, docente e innovador educativo. <span class="pending">[PENDIENTE: ampliar con trayectoria, credenciales y contexto profesional verificable.]</span></p>
-    <p>Este espacio reúne mi trabajo en inteligencia artificial educativa, desarrollo tecnológico y formación docente bajo la marca <strong>Jorge Oscanoa | AI &amp; Education Lab</strong>.</p>
-    <p class="notice">Nota: esta página solo incluirá información profesional confirmada. No se publican credenciales ni datos no verificados.</p>
+
+  <div class="about-layout">
+    <div class="prose about-main">
+      <p>Soy ingeniero de software y docente de Formación Profesional en España, en el ámbito de la informática y el desarrollo de aplicaciones.</p>
+      <p>Combino el desarrollo de software con la innovación educativa, con metodologías basadas en retos y proyectos vinculados a problemas reales.</p>
+      <p>Esta web reúne tres líneas de trabajo: investigación y análisis sobre inteligencia artificial y educación; formación docente en Perú, con una plataforma de práctica; y, más adelante, preparación de oposiciones docentes de Informática en España.</p>
+
+      <h2>Formación</h2>
+      <ul>
+        <li>Máster Universitario en Formación del Profesorado, especialidad Tecnología e Informática. UNIR, 2025–2026. TFM sobre arquitecturas pedagógicas con IA (VegAI) para el pensamiento computacional.</li>
+        <li>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM). iFP, 2023–2025.</li>
+        <li>Bachiller en Ingeniería de Sistemas. Universidad Nacional Federico Villarreal, 2015–2021. Declarado equivalente a Grado por el Ministerio de Ciencia, Innovación y Universidades (2025).</li>
+        <li>Licenciatura en Educación: Inglés y Francés. Universidad Nacional de Educación Enrique Guzmán y Valle, 2006–2010. Declarada equivalente a Grado en España.</li>
+        <li>Segunda Especialidad Profesional en Informática Educativa. Universidad Nacional de Educación Enrique Guzmán y Valle, 2016–2018.</li>
+        <li>Posgrado en Evaluación y Acreditación de la Calidad Educativa (egresado). Universidad Nacional Mayor de San Marcos, 2015–2017.</li>
+        <li>Maestría en Docencia Universitaria (estudios completados). Universidad Norbert Wiener, 2022–2023.</li>
+        <li>Certificaciones: CS50P Introduction to Programming with Python (Harvard, 2026) y Generative AI Foundations (Pearson, 2026).</li>
+      </ul>
+
+      <h2>Trayectoria</h2>
+      <ul>
+        <li>Docente de Formación Profesional (DAM y ASIR). UDIT, desde septiembre de 2026, jornada parcial.</li>
+        <li>Docente de Ciencias de la Computación y Digitalización y tutor. Colegio Nuestra Señora de la Vega, desde septiembre de 2025.</li>
+        <li>Docente Full Stack y Tech Lead (certificado IFCD0210). SERPROFÉS, abril–agosto de 2026.</li>
+        <li>Profesor de Formación Profesional (Informática y Comunicaciones), contrato de prácticas. iFP, febrero–marzo de 2026.</li>
+        <li>Creador de AI Lab | Jorge Oscanoa, canal de YouTube sobre ingeniería de software, IA y educación, desde diciembre de 2023. <a href={LINKS.youtube} rel="noopener" target="_blank">AI Lab | Jorge Oscanoa</a></li>
+      </ul>
+
+      <p class="about-note">Los títulos de Perú cuentan con equivalencia de Grado reconocida en España; los estudios marcados como "egresado" o "completados" no constituyen título.</p>
+    </div>
+
+    <figure class="about-photo">
+      <div class="about-photo-frame">
+        <img
+          src="/images/foto-jorge.webp"
+          alt="Retrato de Jorge Oscanoa"
+          width="900"
+          height="1125"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </figure>
   </div>
+
+  <style>
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .about-main { padding-top: 0; max-width: 760px; }
+    .about-photo { margin: 0; justify-self: end; width: 100%; max-width: 320px; }
+    .about-photo-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 24px -16px rgba(20, 27, 46, 0.2);
+      background: #e8ebf0;
+    }
+    .about-photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .about-note {
+      margin-top: 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    @media (max-width: 900px) {
+      .about-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+      .about-photo { order: -1; justify-self: center; width: 100%; max-width: 760px; margin-inline: auto; }
+    }
+  </style>
 </BaseLayout>

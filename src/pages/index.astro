@@ -1,49 +1,272 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts';
+
+const lines = [
+  {
+    kicker: 'Línea 01',
+    title: 'AI & Education',
+    desc: 'Análisis e investigación sobre inteligencia artificial aplicada a la educación, con criterio profesional y fuentes contrastadas.',
+    href: '/ai-education/',
+    cta: 'Leer artículos',
+  },
+  {
+    kicker: 'Línea 02',
+    title: 'Formación docente · Perú',
+    desc: 'Recursos y acceso a la plataforma de preparación para el Concurso de Ascenso Docente de Inglés.',
+    href: '/peru/',
+    cta: 'Ver la línea',
+  },
+  {
+    kicker: 'Línea 03',
+    title: 'Oposiciones · España',
+    desc: 'Futura línea de formación para oposiciones docentes de Informática y Tecnología. En preparación.',
+    href: '/espana/oposiciones/',
+    cta: 'Más información',
+  },
+];
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
-  <section class="page-intro">
-    <p class="eyebrow">{SITE.lema}</p>
-    <h1>{SITE.shortName}<br /><span style="color:var(--muted); font-size:0.7em;">{SITE.labName}</span></h1>
-    <p class="lead">[PENDIENTE: presentación breve de Jorge Oscanoa basada en el perfil definitivo. Ingeniero de software, docente e innovador educativo; espacio para investigación, proyectos y formación.]</p>
-  </section>
+  <section class="hero" aria-label="Presentación">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-lema" aria-label="Lema">
+          <span>Research</span>
+          <span class="lema-sep" aria-hidden="true"></span>
+          <span>Build</span>
+          <span class="lema-sep" aria-hidden="true"></span>
+          <span>Teach</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-name">Jorge Oscanoa</span>
+          <span class="hero-sub">Inteligencia artificial, educación y proyectos con criterio propio.</span>
+        </h1>
+        <p class="hero-lead">
+          Ingeniero de software y docente de Formación Profesional. Investigo cómo la inteligencia artificial puede mejorar la educación, construyo herramientas para ello y comparto lo que aprendo con otros docentes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/ai-education/">Explorar AI &amp; Education</a>
+          <a class="btn-ghost" href="/sobre-mi/">Sobre mí</a>
+        </div>
+      </div>
 
-  <section aria-label="Líneas de trabajo">
-    <div class="cards">
-      <a class="card" href="/ai-education/">
-        <p class="card-kicker">Línea 1</p>
-        <h2>AI &amp; Education</h2>
-        <p>Análisis e investigación sobre inteligencia artificial aplicada a la educación, con criterio profesional y fuentes contrastadas.</p>
-        <span class="card-cta">Ver artículos</span>
-      </a>
-      <a class="card" href="/peru/">
-        <p class="card-kicker">Línea 2</p>
-        <h2>Formación docente · Perú</h2>
-        <p>Recursos y acceso a la plataforma de preparación para el Concurso de Ascenso Docente de Inglés.</p>
-        <span class="card-cta">Ir a Perú</span>
-      </a>
-      <a class="card" href="/espana/oposiciones/">
-        <p class="card-kicker">Línea 3</p>
-        <h2>Oposiciones · España</h2>
-        <p>Futura línea de formación para oposiciones docentes de Informática y Tecnología. En preparación.</p>
-        <span class="card-cta">Más información</span>
-      </a>
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <img
+            src="/images/foto-jorge.webp"
+            alt="Retrato de Jorge Oscanoa"
+            width="900"
+            height="1125"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </figure>
     </div>
   </section>
 
-  <style>
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
-    .card {
-      display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
-      padding: 1.4rem; text-decoration: none; color: inherit; border-radius: var(--radius);
-      transition: transform 120ms ease, border-color 120ms ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: #b9aa8d; }
-    .card-kicker { margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-2); font-weight: 600; }
-    .card h2 { margin: 0 0 0.6rem; font-size: 1.35rem; color: #18382d; line-height: 1.25; }
-    .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.96rem; flex-grow: 1; }
-    .card-cta { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--brand); }
-    @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
-  </style>
+  <section class="lines" aria-labelledby="lineas-titulo">
+    <div class="section-head">
+      <p class="eyebrow">Líneas de trabajo</p>
+      <div class="section-head-row">
+        <h2 id="lineas-titulo">Tres líneas, una misma dirección.</h2>
+        <p class="section-note">Investigación, formación y proyectos educativos con base tecnológica.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+      {lines.map((line) => (
+        <a class="card" href={line.href}>
+          <p class="card-kicker">{line.kicker}</p>
+          <h3>{line.title}</h3>
+          <p class="card-desc">{line.desc}</p>
+          <span class="card-cta">
+            <span>{line.cta}</span>
+            <svg class="card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-7-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    padding: 2.25rem 0 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.78fr);
+    gap: 2.75rem;
+    align-items: center;
+  }
+  .hero-copy { padding: 0.5rem 0 1rem; max-width: 680px; }
+  .hero-lema {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0 0 1.1rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5a6478;
+    flex-wrap: wrap;
+  }
+  .lema-sep {
+    width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+  }
+  .hero-title { margin: 0 0 1.1rem; }
+  .hero-name {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(2.7rem, 5.8vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 0.85rem;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
+    color: #44506a;
+    font-weight: 400;
+    max-width: 620px;
+    text-wrap: pretty;
+  }
+  .hero-lead {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: #4f596d;
+    max-width: 610px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--navy); color: #fff; padding: 0.9rem 1.4rem; border-radius: 10px;
+    text-decoration: none; font-size: 0.92rem; font-weight: 600;
+    box-shadow: 0 8px 20px -10px rgba(20, 27, 46, 0.55);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover { background: var(--navy2); color: #fff; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--navy2); padding: 0.9rem 1.4rem; border-radius: 10px;
+    text-decoration: none; font-size: 0.92rem; font-weight: 600; border: 1px solid #cfd7e3;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { background: #fff; border-color: #9aa8be; color: var(--navy); }
+
+  .hero-portrait { margin: 1.75rem 0 0; justify-self: end; width: 100%; max-width: 440px; }
+  .portrait-frame {
+    background: #e8ebf0;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--gold);
+    box-shadow: 0 12px 30px -16px rgba(20, 27, 46, 0.22);
+  }
+  .portrait-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+    display: block;
+  }
+
+  .lines { padding: 2.75rem 0 1rem; }
+  .section-head { margin-bottom: 1.5rem; }
+  .section-head-row {
+    display: flex; justify-content: space-between; gap: 2rem; align-items: end;
+    flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.18;
+    color: var(--navy);
+    max-width: 700px;
+    letter-spacing: -0.01em;
+  }
+  .section-note {
+    margin: 0; color: var(--muted); font-size: 0.98rem; max-width: 320px; line-height: 1.75;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--paper);
+    padding: 1.75rem 1.75rem 1.5rem;
+    text-decoration: none; color: inherit;
+    min-height: 250px;
+    transition: background-color 0.18s ease;
+  }
+  .card:hover { background: #fbfcfd; }
+  .card-kicker {
+    margin: 0 0 1.25rem;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold-dk); display: flex; align-items: center; gap: 12px;
+  }
+  .card-kicker::before {
+    content: ""; width: 18px; height: 1px; background: var(--gold);
+  }
+  .card h3 {
+    margin: 0 0 0.9rem;
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+  .card-desc {
+    margin: 0 0 1.75rem;
+    color: #566276;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    max-width: 32ch;
+    flex-grow: 1;
+  }
+  .card-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.86rem; font-weight: 600; color: var(--navy);
+    margin-top: auto;
+  }
+  .card-arrow { transition: transform 0.18s ease; color: var(--gold-dk); }
+  .card:hover .card-arrow { transform: translateX(5px); }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; align-items: start; }
+    .hero-copy { padding: 0.25rem 0 0; max-width: 720px; }
+    .hero-portrait { margin-top: 0; max-width: 440px; justify-self: start; }
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: auto; }
+    .card-desc { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 2.25rem; padding-bottom: 1.25rem; }
+    .hero-name { font-size: clamp(2.5rem, 11.5vw, 3.8rem); }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-ghost { width: 100%; }
+    .hero-portrait { max-width: 320px; margin-inline: auto; }
+    .portrait-frame { max-height: 50vh; }
+    .card { padding: 1.5rem; }
+  }
+</style>

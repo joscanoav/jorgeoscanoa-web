@@ -12,7 +12,7 @@ import { LINKS } from '../consts';
   <div class="prose">
     <p>Correo: <span class="pending">{LINKS.email}</span></p>
     <p>LinkedIn: <span class="pending">{LINKS.linkedin}</span></p>
-    <p>YouTube: <span class="pending">{LINKS.youtube}</span></p>
+    <p>YouTube: <a href={LINKS.youtube} rel="noopener" target="_blank">AI Lab | Jorge Oscanoa</a></p>
 
     <h2>Enviar un mensaje</h2>
     <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias/" class="contact-form">

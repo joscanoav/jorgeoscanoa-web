@@ -27,7 +27,7 @@ export const LINKS = {
   plataformaPeru: '[PENDIENTE: URL de ascenso-docente-platform]',
   email: '[PENDIENTE: correo de contacto]',
   linkedin: '[PENDIENTE: perfil LinkedIn]',
-  youtube: '[PENDIENTE: canal YouTube]',
+  youtube: 'https://www.youtube.com/@jorgeoscanoaai',
 };
 
 export const LEGAL = {
