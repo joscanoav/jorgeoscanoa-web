@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const isDev = import.meta.env.DEV;
+  const articles = await getCollection('articulos', ({ data }) => isDev || data.status === 'published');
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+---
+<ArticleLayout
+  title={article.data.title}
+  description={article.data.summary}
+  date={article.data.date}
+  aiAssisted={article.data.ai_assisted}
+  verificationStatus={article.data.verification.status}
+  reviewedBy={article.data.verification.reviewed_by}
+  reviewedAt={article.data.verification.reviewed_at}
+>
+  <Content />
+</ArticleLayout>

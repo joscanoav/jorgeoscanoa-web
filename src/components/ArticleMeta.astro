@@ -1,0 +1,34 @@
+---
+interface Props {
+  aiAssisted: boolean;
+  verificationStatus: 'supported' | 'partial';
+  reviewedBy?: string;
+  reviewedAt?: string;
+  date: Date;
+}
+
+const { aiAssisted, verificationStatus, reviewedBy, reviewedAt, date } = Astro.props;
+const verificationLabel = 'Contrastado con el texto de la fuente';
+const verificationValue = verificationStatus === 'supported' ? 'sí' : 'parcial';
+const dateLabel = date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<div class="article-meta" aria-label="Metadatos del artículo">
+  <p class="meta-date"><time datetime={date.toISOString().slice(0,10)}>{dateLabel}</time></p>
+  <div class="meta-badges">
+    {aiAssisted && (
+      <span class="badge badge-ai" title="Este artículo se elaboró con asistencia de IA y revisión editorial humana.">
+        Asistido por IA
+      </span>
+    )}
+    <span class={`badge badge-verification ${verificationStatus}`} title="Indica si el contenido fue contrastado con el texto de la fuente original.">
+      {verificationLabel}: {verificationValue}
+    </span>
+  </div>
+  {(reviewedBy || reviewedAt) && (
+    <p class="meta-review">
+      Revisión editorial: {reviewedBy ? reviewedBy : '[PENDIENTE]'}
+      {reviewedAt ? ` (${reviewedAt})` : ''}
+    </p>
+  )}
+  <p class="meta-note">La responsabilidad editorial final es humana. Ver la sección de fuentes al final del artículo.</p>
+</div>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="page-intro">
+    <p class="eyebrow">{SITE.lema}</p>
+    <h1>{SITE.shortName}<br /><span style="color:var(--muted); font-size:0.7em;">{SITE.labName}</span></h1>
+    <p class="lead">[PENDIENTE: presentación breve de Jorge Oscanoa basada en el perfil definitivo. Ingeniero de software, docente e innovador educativo; espacio para investigación, proyectos y formación.]</p>
+  </section>
+
+  <section aria-label="Líneas de trabajo">
+    <div class="cards">
+      <a class="card" href="/ai-education/">
+        <p class="card-kicker">Línea 1</p>
+        <h2>AI &amp; Education</h2>
+        <p>Análisis e investigación sobre inteligencia artificial aplicada a la educación, con criterio profesional y fuentes contrastadas.</p>
+        <span class="card-cta">Ver artículos</span>
+      </a>
+      <a class="card" href="/peru/">
+        <p class="card-kicker">Línea 2</p>
+        <h2>Formación docente · Perú</h2>
+        <p>Recursos y acceso a la plataforma de preparación para el Concurso de Ascenso Docente de Inglés.</p>
+        <span class="card-cta">Ir a Perú</span>
+      </a>
+      <a class="card" href="/espana/oposiciones/">
+        <p class="card-kicker">Línea 3</p>
+        <h2>Oposiciones · España</h2>
+        <p>Futura línea de formación para oposiciones docentes de Informática y Tecnología. En preparación.</p>
+        <span class="card-cta">Más información</span>
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .card {
+      display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+      padding: 1.4rem; text-decoration: none; color: inherit; border-radius: var(--radius);
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #b9aa8d; }
+    .card-kicker { margin: 0 0 0.5rem; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-2); font-weight: 600; }
+    .card h2 { margin: 0 0 0.6rem; font-size: 1.35rem; color: #18382d; line-height: 1.25; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.96rem; flex-grow: 1; }
+    .card-cta { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--brand); }
+    @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</BaseLayout>

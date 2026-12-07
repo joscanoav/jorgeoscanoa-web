@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleMeta from '../components/ArticleMeta.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  aiAssisted: boolean;
+  verificationStatus: 'supported' | 'partial';
+  reviewedBy?: string;
+  reviewedAt?: string;
+}
+
+const { title, description, date, aiAssisted, verificationStatus, reviewedBy, reviewedAt } = Astro.props;
+---
+<BaseLayout title={title} description={description} type="article">
+  <article class="prose">
+    <p class="eyebrow">AI &amp; Education</p>
+    <h1>{title}</h1>
+    <ArticleMeta
+      aiAssisted={aiAssisted}
+      verificationStatus={verificationStatus}
+      reviewedBy={reviewedBy}
+      reviewedAt={reviewedAt}
+      date={date}
+    />
+    <slot />
+  </article>
+</BaseLayout>

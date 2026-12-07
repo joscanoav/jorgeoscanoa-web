@@ -1,0 +1,38 @@
+export const SITE = {
+  name: 'Jorge Oscanoa | AI & Education Lab',
+  shortName: 'Jorge Oscanoa',
+  labName: 'AI & Education Lab',
+  lema: 'Research · Build · Teach',
+  description:
+    'Espacio personal de Jorge Oscanoa sobre inteligencia artificial educativa, innovación y formación docente.',
+  url: 'https://jorgeoscanoa.com',
+  locale: 'es',
+  // Preparado para i18n futuro (sin duplicar contenido ahora)
+  locales: ['es'] as const,
+  defaultLocale: 'es' as const,
+};
+
+export const NAV = [
+  { href: '/', label: 'Inicio' },
+  { href: '/ai-education/', label: 'AI & Education' },
+  { href: '/peru/', label: 'Perú' },
+  { href: '/espana/oposiciones/', label: 'España' },
+  { href: '/proyectos/', label: 'Proyectos' },
+  { href: '/sobre-mi/', label: 'Sobre mí' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+
+export const LINKS = {
+  // Enlace configurable a la plataforma existente (Línea 2)
+  plataformaPeru: '[PENDIENTE: URL de ascenso-docente-platform]',
+  email: '[PENDIENTE: correo de contacto]',
+  linkedin: '[PENDIENTE: perfil LinkedIn]',
+  youtube: '[PENDIENTE: canal YouTube]',
+};
+
+export const LEGAL = {
+  responsable: '[PENDIENTE: nombre y datos del responsable]',
+  domicilio: '[PENDIENTE]',
+  contactoPrivacidad: '[PENDIENTE: correo de privacidad]',
+  ultimaActualizacion: '2026-12-07',
+};

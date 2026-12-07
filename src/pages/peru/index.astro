@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LINKS } from '../../consts';
+
+const url = LINKS.plataformaPeru;
+const isPending = url.startsWith('[PENDIENTE');
+---
+<BaseLayout title="Formación docente en Perú" description="Línea de formación docente para Perú y acceso a la plataforma de preparación para el Concurso de Ascenso Docente de Inglés.">
+  <section class="page-intro">
+    <p class="eyebrow">Línea 2</p>
+    <h1>Formación docente · Perú</h1>
+    <p class="lead">Espacio orientado a la preparación del Concurso de Ascenso Docente de Inglés y a recursos de formación docente.</p>
+  </section>
+
+  <div class="prose">
+    <p>Esta línea conecta recursos, orientación y acceso a la plataforma existente de preparación docente. La web matriz actúa como punto de entrada y no reemplaza la aplicación.</p>
+    <p>La plataforma incluye práctica y simulacros orientados al concurso. <span class="pending">[PENDIENTE: confirmar alcance público actual y condiciones de acceso antes de comercializar.]</span></p>
+
+    <h2>Acceso a la plataforma</h2>
+    {isPending ? (
+      <p class="notice"><strong>Enlace a la plataforma:</strong> <span class="pending">{url}</span></p>
+    ) : (
+      <p><a class="button-link" href={url} rel="noopener noreferrer">Ir a la plataforma</a></p>
+    )}
+
+    <p class="notice">Nota: antes de comercializar nuevamente el banco completo, se debe cerrar la verificación pendiente de preguntas contra fuentes primarias.</p>
+  </div>
+
+  <style>
+    .button-link {
+      display: inline-block; background: var(--brand); color: #fff; padding: 0.7rem 1rem;
+      border-radius: 4px; text-decoration: none; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.9rem; font-weight: 600;
+    }
+    .button-link:hover { color: #fff; background: #173a2d; }
+  </style>
+</BaseLayout>

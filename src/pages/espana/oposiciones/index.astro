@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Oposiciones docentes en España" description="Futura línea de formación para oposiciones docentes de Informática y Tecnología en España.">
+  <section class="page-intro">
+    <p class="eyebrow">Línea 3 · España</p>
+    <h1>Oposiciones docentes</h1>
+    <p class="lead">Línea en preparación, orientada inicialmente a oposiciones docentes de Informática y Tecnología.</p>
+  </section>
+
+  <div class="prose">
+    <p>Esta línea se desarrollará de forma separada de la preparación docente de Perú. El contenido se publicará cuando se haya validado la oportunidad y revisado las condiciones aplicables.</p>
+    <p class="notice">Estado: próximamente. No hay oferta ni calendario confirmado. <span class="pending">[PENDIENTE]</span></p>
+
+    <h2>Recibir aviso</h2>
+    <p>Si quieres que te avise cuando haya novedades, deja tu correo. Uso único: informarte sobre esta línea.</p>
+
+    <form name="interes-oposiciones-espana" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias/" class="contact-form">
+      <input type="hidden" name="form-name" value="interes-oposiciones-espana" />
+      <p class="hidden-field" aria-hidden="true">
+        <label>No rellenar: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" />
+      <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <label class="consent">
+        <input type="checkbox" name="consentimiento" required />
+        <span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que mis datos se usen para responder a esta solicitud de información. <span aria-hidden="true">*</span></span>
+      </label>
+      <p class="form-note">Responsable: <span class="pending">[PENDIENTE]</span>. Finalidad: enviarte información sobre esta línea. Legitimación: tu consentimiento. Puedes solicitar acceso o eliminación en <span class="pending">[PENDIENTE: correo]</span>. Más información en <a href="/privacidad/">privacidad</a>.</p>
+      <button type="submit">Quiero recibir aviso</button>
+    </form>
+  </div>
+
+  <style>
+    .contact-form { display: grid; gap: 0.6rem; max-width: 560px; margin-top: 1rem; }
+    .contact-form label { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.9rem; font-weight: 600; }
+    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+      width: 100%; padding: 0.7rem 0.75rem; border: 1px solid #bfb6a3; border-radius: 4px; font: inherit; font-size: 1rem; background: #fffdf9;
+    }
+    .contact-form button {
+      margin-top: 0.5rem; width: fit-content; background: var(--brand); color: #fff; border: 0; padding: 0.75rem 1rem;
+      border-radius: 4px; font: inherit; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .contact-form button:hover { background: #173a2d; }
+    .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400 !important; }
+    .consent input { margin-top: 0.3rem; }
+    .form-note { margin: 0; font-size: 0.82rem; color: var(--muted); font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }
+    .hidden-field { position: absolute; left: -9999px; }
+  </style>
+</BaseLayout>

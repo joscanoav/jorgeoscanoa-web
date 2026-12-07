@@ -1,0 +1,17 @@
+---
+import { SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">{SITE.name}</p>
+      <p class="footer-lema">{SITE.lema}</p>
+    </div>
+    <div class="footer-links">
+      <a href="/privacidad/">Privacidad</a>
+      <a href="/contacto/">Contacto</a>
+    </div>
+    <p class="footer-copy">© {year} {SITE.shortName}. Contenido bajo responsabilidad editorial de su autor.</p>
+  </div>
+</footer>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEGAL } from '../consts';
+---
+<BaseLayout title="Política de privacidad" description="Política de privacidad del sitio web de Jorge Oscanoa.">
+  <section class="page-intro">
+    <p class="eyebrow">Legal</p>
+    <h1>Política de privacidad</h1>
+    <p class="lead">Información sobre el tratamiento de datos personales en este sitio web.</p>
+  </section>
+  <div class="prose">
+    <p class="notice">Esta página es un borrador pendiente de revisión legal. Los campos marcados como <span class="pending">[PENDIENTE]</span> deben completarse antes de la publicación definitiva.</p>
+
+    <h2>Responsable</h2>
+    <p><span class="pending">{LEGAL.responsable}</span></p>
+    <p>Contacto: <span class="pending">{LEGAL.contactoPrivacidad}</span></p>
+
+    <h2>Datos que se recogen</h2>
+    <p>Este sitio solo recoge los datos que envías voluntariamente a través de los formularios de contacto o de interés (por ejemplo, nombre y correo electrónico). <span class="pending">[PENDIENTE: confirmar si se usan analíticas, cookies u otras herramientas.]</span></p>
+
+    <h2>Finalidad</h2>
+    <p>Responder a los mensajes recibidos y, si lo solicitas, enviarte información sobre la línea formativa por la que hayas mostrado interés.</p>
+
+    <h2>Legitimación</h2>
+    <p>Tu consentimiento, otorgado al marcar la casilla de aceptación del formulario correspondiente.</p>
+
+    <h2>Conservación</h2>
+    <p><span class="pending">[PENDIENTE: definir plazo de conservación de los datos.]</span></p>
+
+    <h2>Destinatarios</h2>
+    <p>Los formularios se gestionan mediante la infraestructura de despliegue del sitio (Netlify). <span class="pending">[PENDIENTE: confirmar proveedores y encargados de tratamiento.]</span></p>
+
+    <h2>Derechos</h2>
+    <p>Puedes solicitar acceso, rectificación o eliminación de tus datos escribiendo a <span class="pending">{LEGAL.contactoPrivacidad}</span>. <span class="pending">[PENDIENTE: completar información sobre derechos y reclamación ante autoridad de control.]</span></p>
+
+    <p><small>Última actualización: {LEGAL.ultimaActualizacion}</small></p>
+  </div>
+</BaseLayout>

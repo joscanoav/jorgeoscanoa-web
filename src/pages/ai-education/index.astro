@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleMeta from '../../components/ArticleMeta.astro';
+
+const isDev = import.meta.env.DEV;
+const articles = (await getCollection('articulos', ({ data }) => isDev || data.status === 'published'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="AI & Education" description="Artículos y análisis sobre inteligencia artificial aplicada a la educación.">
+  <section class="page-intro">
+    <p class="eyebrow">Línea 1</p>
+    <h1>AI &amp; Education</h1>
+    <p class="lead">Análisis e investigación sobre inteligencia artificial, tecnología y educación. Cada artículo indica si fue asistido por IA y si su contenido fue contrastado con el texto de la fuente.</p>
+  </section>
+
+  {articles.length === 0 ? (
+    <div class="notice empty-state">
+      <p><strong>Próximamente.</strong></p>
+      <p>Los primeros artículos se publicarán aquí tras su revisión y aprobación editorial.</p>
+    </div>
+  ) : (
+    <ul class="article-list">
+      {articles.map((article) => (
+        <li class="article-item">
+          <a class="article-link" href={`/ai-education/${article.data.slug}/`}>
+            <h2>{article.data.title}</h2>
+          </a>
+          <p class="article-summary">{article.data.summary}</p>
+          <ArticleMeta
+            aiAssisted={article.data.ai_assisted}
+            verificationStatus={article.data.verification.status}
+            reviewedBy={article.data.verification.reviewed_by}
+            reviewedAt={article.data.verification.reviewed_at}
+            date={article.data.date}
+          />
+        </li>
+      ))}
+    </ul>
+  )}
+
+  <style>
+    .article-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+    .article-item { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+    .article-link { text-decoration: none; }
+    .article-link h2 { margin: 0 0 0.4rem; font-size: 1.5rem; color: #18382d; }
+    .article-link:hover h2 { color: var(--brand-2); }
+    .article-summary { margin: 0; color: var(--muted); max-width: 760px; }
+  </style>
+</BaseLayout>
