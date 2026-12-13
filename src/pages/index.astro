@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, HERO } from '../consts';
+import { SITE, HERO, HERO_FIGURE } from '../consts';
 
 const lines = [
   {
@@ -52,6 +52,10 @@ const lines = [
           <a class="btn-primary" href="/ai-education/">Explorar AI &amp; Education</a>
           <a class="btn-ghost" href="/sobre-mi/">Sobre mí</a>
         </div>
+        <p class="hero-figure">
+          <span class="hero-figure-num">{HERO_FIGURE.figure}</span>
+          <span class="hero-figure-label">{HERO_FIGURE.label}</span>
+        </p>
       </div>
 
       <figure class="hero-portrait">
@@ -175,6 +179,28 @@ const lines = [
     align-items: center;
     flex-wrap: wrap;
     margin-top: 1.5rem;
+  }
+  .hero-figure {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.4rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-soft);
+    max-width: 480px;
+    color: #4f596d;
+  }
+  .hero-figure-num {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--navy);
+  }
+  .hero-figure-label {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
   .btn-primary {
     display: inline-flex; align-items: center; justify-content: center;

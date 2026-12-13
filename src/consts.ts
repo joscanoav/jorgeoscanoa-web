@@ -22,6 +22,13 @@ export const HERO = {
   lead: 'Ingeniero de software y docente de Formación Profesional. Investigo cómo la inteligencia artificial puede mejorar la educación, construyo herramientas para ello y comparto lo que aprendo con otros docentes.',
 };
 
+// Franja de credibilidad bajo los botones del hero (T2, versión reducida: una sola cifra).
+// CONFIRMAR cifra actual.
+export const HERO_FIGURE = {
+  figure: '~50',
+  label: 'docentes matriculados en la plataforma de formación',
+};
+
 export const NAV = [
   { href: '/', label: 'Inicio' },
   { href: '/ai-education/', label: 'AI & Education' },
