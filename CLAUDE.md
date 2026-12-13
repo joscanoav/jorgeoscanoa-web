@@ -3,6 +3,9 @@
 ## Qué es
 Web matriz de **Jorge Oscanoa | AI & Education Lab** (lema: `Research · Build · Teach`). Sitio estático independiente del agente editorial (repo aparte). Dominio previsto: `jorgeoscanoa.com`.
 
+## Temporal: noindex (revertir antes de publicar)
+- `src/layouts/BaseLayout.astro` incluye `<meta name="robots" content="noindex, nofollow">` y `public/robots.txt` bloquea todo (`User-agent: *` + `Disallow: /`, sin `Sitemap`). **Revertir ambos** (quitar el meta y permitir el rastreo + añadir `Sitemap`) antes de publicar con el dominio real.
+
 ## Stack y comandos
 - Astro 4 (estático, `output: 'static'`), sin dependencias innecesarias. Node/npm.
 - `npm install` · `npm run dev` · `npm run build` · `npm run preview`
@@ -33,6 +36,9 @@ Web matriz de **Jorge Oscanoa | AI & Education Lab** (lema: `Research · Build �
 - No inventar datos/cifras/testimonios/credenciales. Lo desconocido queda como marcador `[PENDIENTE]` visible.
 - Instituciones: se pueden nombrar como hechos de trayectoria o formación, pero sin logos y sin sugerir respaldo institucional.
 - Sin claves/secretos en el repo. Sin integración de agente/podcast/newsletter/pagos en esta versión.
+
+## Tareas internas pendientes
+- Antes de comercializar de nuevo el banco completo de la plataforma de Perú, cerrar la verificación pendiente de preguntas contra fuentes primarias (nota retirada de `/peru/`).
 
 ## Formularios / privacidad
 - Formularios Netlify Forms (estáticos): `data-netlify="true"`, `name`, input oculto `form-name`, honeypot, acción `/gracias/`. Cada formulario incluye consentimiento + enlace a `/privacidad/`.

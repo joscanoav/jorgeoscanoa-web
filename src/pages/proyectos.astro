@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../consts';
 ---
 <BaseLayout title="Proyectos" description="Proyectos y líneas de trabajo de Jorge Oscanoa en IA educativa y formación docente.">
   <section class="page-intro">
@@ -16,7 +17,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <dl class="project-meta">
         <div><dt>Tecnologías</dt><dd>React, Vite, Node.js, Express, MongoDB Atlas.</dd></div>
         <div><dt>Estado</dt><dd>En uso con unos 50 profesores matriculados.</dd></div>
-        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+        <div><dt>Enlace</dt><dd><a class="project-link" href={LINKS.plataformaPeru} rel="noopener" target="_blank">Ir a la plataforma</a></dd></div>
+      </dl>
+    </article>
+
+    <article class="project-card">
+      <p class="project-type">Taller de formación docente</p>
+      <h2>Gemini en el Aula</h2>
+      <p class="project-desc">Taller práctico para docentes sobre el uso de Gemini y Google Workspace for Education: prompts efectivos, ahorro de tiempo, protección de datos, adaptación e inclusión. Diseñado e impartido por mí, con un asistente de IA de apoyo durante las sesiones.</p>
+      <dl class="project-meta">
+        <div><dt>Tecnologías</dt><dd>Gemini, Google Workspace for Education.</dd></div>
+        {/* CONFIRMAR estado */}
+        <div><dt>Estado</dt><dd>Taller diseñado e impartido para un claustro docente.</dd></div>
+        <div><dt>Enlace</dt><dd><a class="project-link" href={LINKS.tallerGemini} rel="noopener" target="_blank">Ver el taller</a></dd></div>
       </dl>
     </article>
 
@@ -27,29 +40,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <dl class="project-meta">
         <div><dt>Tecnologías</dt><dd>React, Vite, Node.js, Express, Groq, Web Speech API.</dd></div>
         <div><dt>Estado</dt><dd>Prototipo experimental.</dd></div>
-        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
-      </dl>
-    </article>
-
-    <article class="project-card">
-      <p class="project-type">Prototipo probado en aula</p>
-      <h2>VegAI</h2>
-      <p class="project-desc">Tutor con IA de método socrático que regula el nivel de ayuda en lugar de dar la respuesta directa.</p>
-      <dl class="project-meta">
-        <div><dt>Tecnologías</dt><dd>Angular y Gemini.</dd></div>
-        <div><dt>Estado</dt><dd>Prototipo probado en aula.</dd></div>
-        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
-      </dl>
-    </article>
-
-    <article class="project-card">
-      <p class="project-type">Workflow automatizado</p>
-      <h2>agente-ia-edu</h2>
-      <p class="project-desc">Automatiza la recopilación, el filtrado y el análisis de información sobre IA y educación y genera informes semanales.</p>
-      <dl class="project-meta">
-        <div><dt>Tecnologías</dt><dd>Python, Groq, GitHub Actions.</dd></div>
-        <div><dt>Estado</dt><dd>Workflow automatizado, todavía sin autonomía de agente.</dd></div>
-        <div><dt>Enlace</dt><dd><span class="pending">[PENDIENTE: enlace]</span></dd></div>
+        <div><dt>Enlace</dt><dd><a class="project-link" href={LINKS.jorgeTwin} rel="noopener" target="_blank">Abrir Jorge Twin</a></dd></div>
       </dl>
     </article>
   </div>
@@ -109,6 +100,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       letter-spacing: 0.04em;
     }
     .project-meta dd { margin: 0; color: #566276; font-size: 0.94rem; line-height: 1.7; }
+    .project-link { color: var(--navy2); font-weight: 600; }
+    .project-link:hover { color: var(--gold-dk); }
     .projects-note { margin-top: 2.5rem; padding-top: 0; }
     @media (max-width: 900px) {
       .projects { grid-template-columns: 1fr; }

@@ -31,7 +31,7 @@ import { LINKS } from '../consts';
         <span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que mis datos se usen para responder a este mensaje. <span aria-hidden="true">*</span></span>
       </label>
       <p class="form-note">Responsable: <span class="pending">[PENDIENTE]</span>. Finalidad: responder a tu mensaje. Legitimación: tu consentimiento. Puedes solicitar acceso o eliminación en <span class="pending">[PENDIENTE: correo]</span>. Más información en <a href="/privacidad/">privacidad</a>.</p>
-      <button type="submit">Enviar mensaje</button>
+      <button type="submit" class="btn-primary">Enviar mensaje</button>
     </form>
   </div>
 
@@ -41,11 +41,6 @@ import { LINKS } from '../consts';
     .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
       width: 100%; padding: 0.7rem 0.75rem; border: 1px solid #bfb6a3; border-radius: 4px; font: inherit; font-size: 1rem; background: #fffdf9;
     }
-    .contact-form button {
-      margin-top: 0.5rem; width: fit-content; background: var(--brand); color: #fff; border: 0; padding: 0.75rem 1rem;
-      border-radius: 4px; font: inherit; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-    }
-    .contact-form button:hover { background: #173a2d; }
     .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400 !important; }
     .consent input { margin-top: 0.3rem; }
     .form-note { margin: 0; font-size: 0.82rem; color: var(--muted); font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; }

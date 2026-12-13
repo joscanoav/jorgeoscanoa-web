@@ -14,23 +14,20 @@ const isPending = url.startsWith('[PENDIENTE');
 
   <div class="prose">
     <p>Esta línea conecta recursos, orientación y acceso a la plataforma existente de preparación docente. La web matriz actúa como punto de entrada y no reemplaza la aplicación.</p>
-    <p>La plataforma incluye práctica y simulacros orientados al concurso. <span class="pending">[PENDIENTE: confirmar alcance público actual y condiciones de acceso antes de comercializar.]</span></p>
+    <p>La plataforma incluye práctica y simulacros orientados al concurso. El acceso es mediante inicio de sesión.</p>
 
     <h2>Acceso a la plataforma</h2>
     {isPending ? (
       <p class="notice"><strong>Enlace a la plataforma:</strong> <span class="pending">{url}</span></p>
     ) : (
-      <p><a class="button-link" href={url} rel="noopener noreferrer">Ir a la plataforma</a></p>
+      <>
+        <p><a class="btn-primary" href={url} rel="noopener" target="_blank">Ir a la plataforma</a></p>
+        <p class="access-note">La plataforma puede tardar unos segundos en abrir la primera vez.</p>
+      </>
     )}
-
-    <p class="notice">Nota: antes de comercializar nuevamente el banco completo, se debe cerrar la verificación pendiente de preguntas contra fuentes primarias.</p>
   </div>
 
   <style>
-    .button-link {
-      display: inline-block; background: var(--brand); color: #fff; padding: 0.7rem 1rem;
-      border-radius: 4px; text-decoration: none; font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; font-size: 0.9rem; font-weight: 600;
-    }
-    .button-link:hover { color: #fff; background: #173a2d; }
+    .access-note { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--muted); }
   </style>
 </BaseLayout>

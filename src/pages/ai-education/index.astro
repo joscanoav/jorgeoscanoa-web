@@ -23,7 +23,7 @@ const articles = (await getCollection('articulos', ({ data }) => isDev || data.s
     <ul class="article-list">
       {articles.map((article) => (
         <li class="article-item">
-          <a class="article-link" href={`/ai-education/${article.data.slug}/`}>
+          <a class="article-link" href={`/ai-education/${article.slug}/`}>
             <h2>{article.data.title}</h2>
           </a>
           <p class="article-summary">{article.data.summary}</p>

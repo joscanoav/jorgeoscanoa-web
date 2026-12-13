@@ -12,6 +12,9 @@ export const SITE = {
   defaultLocale: 'es' as const,
 };
 
+// Autor de la sección editorial "Mi criterio".
+export const AUTHOR = 'Jorge Oscanoa';
+
 // Texto del hero de la portada (T3: público objetivo).
 // Alternativas de redacción para la línea de público (se usa la primera):
 //   1) "Para docentes, investigadores y profesionales de EdTech."
@@ -41,7 +44,10 @@ export const NAV = [
 
 export const LINKS = {
   // Enlace configurable a la plataforma existente (Línea 2)
-  plataformaPeru: '[PENDIENTE: URL de ascenso-docente-platform]',
+  plataformaPeru: 'https://ascenso-docente-platform.onrender.com/',
+  jorgeTwin: 'https://jorgetwin.onrender.com/',
+  // CONFIRMAR permiso del centro para enlazar.
+  tallerGemini: 'https://geminienelaula.netlify.app/',
   email: '[PENDIENTE: correo de contacto]',
   linkedin: '[PENDIENTE: perfil LinkedIn]',
   youtube: 'https://www.youtube.com/@jorgeoscanoaai',

@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
   const articles = await getCollection('articulos', ({ data }) => data.status === 'published');
   const urls = [
     ...staticPages.map((path) => `${SITE.url}${path}`),
-    ...articles.map((a) => `${SITE.url}/ai-education/${a.data.slug}/`),
+    ...articles.map((a) => `${SITE.url}/ai-education/${a.slug}/`),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
