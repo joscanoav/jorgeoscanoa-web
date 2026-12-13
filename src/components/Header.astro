@@ -44,7 +44,7 @@ const pathname = Astro.url.pathname;
   const header = document.querySelector('.site-header');
   const toggle = header?.querySelector('.menu-toggle');
   const nav = header?.querySelector('.site-nav');
-  const mq = window.matchMedia('(max-width: 860px)');
+  const mq = window.matchMedia('(max-width: 1024px)');
 
   if (header && toggle && nav) {
     const setOpen = (open) => {

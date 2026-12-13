@@ -12,11 +12,21 @@ export const SITE = {
   defaultLocale: 'es' as const,
 };
 
+// Texto del hero de la portada (T3: público objetivo).
+// Alternativas de redacción para la línea de público (se usa la primera):
+//   1) "Para docentes, investigadores y profesionales de EdTech."
+//   2) "Dirigido a docentes, investigadores y profesionales de EdTech."
+export const HERO = {
+  subtitle: 'Inteligencia artificial, educación y proyectos con criterio propio.',
+  audience: 'Para docentes, investigadores y profesionales de EdTech.',
+  lead: 'Ingeniero de software y docente de Formación Profesional. Investigo cómo la inteligencia artificial puede mejorar la educación, construyo herramientas para ello y comparto lo que aprendo con otros docentes.',
+};
+
 export const NAV = [
   { href: '/', label: 'Inicio' },
   { href: '/ai-education/', label: 'AI & Education' },
-  { href: '/peru/', label: 'Perú' },
-  { href: '/espana/oposiciones/', label: 'España' },
+  { href: '/peru/', label: 'Formación · Perú' },
+  { href: '/espana/oposiciones/', label: 'Oposiciones · España' },
   { href: '/proyectos/', label: 'Proyectos' },
   { href: '/sobre-mi/', label: 'Sobre mí' },
   { href: '/contacto/', label: 'Contacto' },
